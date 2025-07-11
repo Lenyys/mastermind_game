@@ -1,0 +1,6 @@
+/.env
+/.idea
+*.pyc
+
+/mastermind/migrations/
+/db.sqlite3

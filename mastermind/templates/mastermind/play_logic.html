@@ -1,0 +1,159 @@
+
+
+{% extends 'base.html' %}
+{% load custom_filters %}
+
+{% block title %}
+logic
+{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 400px;">
+    <div class="row">
+        <div class="col-12 text-center border-bottom border-5 border-dark pb-2">
+            <h1>Mastermind</h1>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <p>
+                <strong>Rules:</strong><br>
+                1. You have {{ max_tries }} tires to guess the right combination.<br>
+                2. Colors that can be use are:
+                {% for _, color in color_options %}
+                    {{ color }}
+                {% endfor %}
+                <br>
+                {% if allow_duplicates %}
+                    3. Colors may repeat
+                {% else %}
+                    3. Colors do not repeat
+                {% endif %}
+            </p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 border-top border-bottom border-5 border-dark">
+            <strong>Play here:</strong>
+        </div>
+    </div>
+    {% for guess, result in guess_results %}
+    <div class="row ">
+        <div class="col-1 border-right border-dark border-5 ">
+            {{ forloop.counter }}.
+        </div>
+        <div class="col-6">
+            <div class="row">
+                {% for color in guess %}
+                    <div class="col-{{ col_width }} text-center px-0">
+                        {% for col, emoji in color_options %}
+                            {% if col == color %}
+                                {{ emoji }}
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="col-1">
+            <div class="row ">
+                <div class="col-12 text-center border-left  border-5 border-dark px-0">
+                   →
+                </div>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="row ">
+                {% for i in result.black|range_filter %}
+                    <div class="col-{{ col_width }} text-center px-0">
+                        ⚫
+                    </div>
+                {% endfor %}
+                {% for i in result.white|range_filter %}
+                    <div class="col-{{ col_width }} text-center px-0">
+                        ⚪
+                    </div>
+                {% endfor %}
+                {% for i in result.wrong|range_filter %}
+                    <div class="col-{{ col_width }} text-center px-0">
+                         ◌
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    <div class="row border-top border-bottom border-5 border-dark my-2 g-0" >
+
+    </div>
+
+    <div class="row ">
+        {% if won %}
+        <div class="col-12">
+            <div class="row ">
+                <div class="col-12 my-1">
+                    <h2>🎉 You won!</h2>
+                </div>
+            </div>
+            <div class="row ">
+                <div class="col-12 text-center border-top border-5 border-dark">
+                <a href="{% url 'choose_difficulty' %}">Do you want to play again?</a>
+                </div>
+            </div>
+        </div>
+        {% elif game_over %}
+        <div class="col-12">
+            <div class="row ">
+                <div class="col-12 my-1">
+                <h2>❌ Game Over.</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <p>Correct combination was:
+                    {% for color in corect_combination %}
+                        {{ color }}
+                    {% endfor %}
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 text-center border-top border-5 border-dark">
+                    <a href="{% url 'choose_difficulty' %}" >Do you want to play again?</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+        <form method="post">
+            {% csrf_token %}
+            <div class="row ">
+                <div class="col-1">  </div>
+            <div class="col-6">
+                <div class="row justify-content-evenly">
+                    {% for i in color_length|range_filter %}
+                        <div class="col-{{ col_width }} text-center px-0">
+                            <select name="color{{ i }}" id="color{{ i }}" class="form-select no-arrow">
+                                <option value=""></option>
+                                {% for color, emoji in color_options %}
+                                    <option value="{{ color }}">{{ emoji }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="col-5">
+                <div class="row ">
+                    <div class="col-12 text-center">
+                        <button type="submit" >Submit guess</button>
+                    </div>
+                </div>
+            </div>
+           </div>
+        </form>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
