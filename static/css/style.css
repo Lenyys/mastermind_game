@@ -1,11 +1,9 @@
 
-
-
 .form-select.no-arrow {
   appearance: none;
   -webkit-appearance: none; /* Safari */
   -moz-appearance: none;    /* Firefox */
-  padding-right: 0rem;      /* místo pro text, šipka zmizí */
+  padding-right: 0rem;
   background-image: none;
   transform: scale(0.9);
   border-radius: 25%;

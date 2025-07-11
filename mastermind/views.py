@@ -1,11 +1,9 @@
 from django.shortcuts import render, redirect
-
 from mastermind.forms import DifficultyForm
 from mastermind.mastermind_python.gameLogicConfig import GameLogicConfig
 from mastermind.mastermind_python.logicGame import LogicGame
 
 
-# Create your views here.
 def home(request):
     return render(request, 'home.html')
 
@@ -70,9 +68,7 @@ def play_logic(request):
     return render(request, 'mastermind/play_logic.html', {
         'max_tries': game.max_tries,
         'col_width': 3 if game.colors_length == 4 else 2 if game.colors_length == 6 else None,
-        # 'colors': game.colors,
         'color_length': game.colors_length,
-        # 'number_of_tries': len(guesses),
         'allow_duplicates': game.allow_duplicates,
         'guess_results': guess_results,
         'color_options': color_options,
@@ -80,5 +76,4 @@ def play_logic(request):
         "game_over": len(guesses) >= game.max_tries,
         "corect_combination": corect_combination_colors,
         "container_width": 400 if game.colors_length == 4 else 600,
-
     })
